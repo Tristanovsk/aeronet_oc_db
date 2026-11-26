@@ -23,14 +23,13 @@ and does the following:
 ## Install
 
 ```bash
-pip install git+https://github.com/Tristanovsk/aeronet_oc_db.git
+pip install aeronet_oc_db
 # development (editable) install
 git clone https://github.com/Tristanovsk/aeronet_oc_db.git && pip install -e aeronet_oc_db
 ```
 
-The packages that use it declare it as their `aeronet` extra under its name (`aeronet_oc_db>=1.2`), because
-PyPI does not accept dependencies given by a git URL: install `aeronet_oc_db` from GitHub first, then e.g.
-`pip install radcalnet_oc[aeronet]`.
+The packages that use it declare it as their `aeronet` extra (`aeronet_oc_db>=1.2`): e.g.
+`pip install radcalnet_oc[aeronet]` installs `aeronet_oc_db` from PyPI.
 
 ## Update
 
@@ -172,28 +171,6 @@ pd.read_parquet('/DATA/AERONET/OCv3/db/parquet', filters=[('level', '==', 'lev20
 ```bash
 ~/anaconda3/envs/py12/bin/python -m pytest tests
 ```
-
-## Releasing on PyPI
-
-The workflow `.github/workflows/pypi.yml` builds the sdist and the wheel, checks them (`twine check`, version,
-content), runs the tests on the installed wheel with Python 3.10 and 3.12, then publishes with PyPI trusted
-publishing (no token stored).
-
-One-time setup, on pypi.org and test.pypi.org (*Your projects > Publishing > Add a new pending publisher*):
-owner `Tristanovsk`, repository `aeronet_oc_db`, workflow `pypi.yml`, environment `pypi` (resp.
-`testpypi`). In the GitHub repository, create the environments `pypi` and `testpypi`
-(*Settings > Environments*; a required reviewer on `pypi` adds a manual approval before each upload).
-
-Release:
-
-1. set `__version__` in `aeronet_oc_db/__init__.py` (the only place, `pyproject.toml` reads it);
-2. *Actions > Publish on PyPI > Run workflow* with `testpypi`, then check
-   `pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ aeronet_oc_db`;
-3. tag and push: `git tag -a v<version> -m "aeronet_oc_db <version>" && git push origin v<version>`: the
-   workflow publishes on PyPI (the tag must match `__version__`).
-
-Once on PyPI, `pip install radcalnet_oc[aeronet]` (or grstbx, invRrs) installs `aeronet_oc_db` with no
-extra step.
 
 ## Data policy
 
