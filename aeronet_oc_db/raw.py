@@ -13,7 +13,8 @@ import pandas as pd
 
 ENCODING = 'latin_1'
 HEADER_START = 'AERONET_Site,'
-NA_VALUES = ['N/A', '-999', '-999.', '-999.0', '-999.000000', '-9.999999']
+# fill values; -9.999000 is used by AERONET for the Lwn_f/Q and Lwn_IOP bands without correction (e.g. 1020 nm)
+NA_VALUES = ['N/A', '-999', '-999.', '-999.0', '-999.000000', '-9.999999', '-9.999', '-9.999000']
 
 # AERONET spectral field -> (name, units, long name, standard name)
 SPECTRAL = {
